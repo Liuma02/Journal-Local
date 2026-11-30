@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+/*
+ * 20 Point design tokens.
+ * Every colour is a CSS variable so dark/light mode and the user-selected
+ * accent can change at runtime (see ThemeContext). Tailwind utilities such as
+ * `bg-surface`, `text-muted`, `border-line`, `text-accent` map to these tokens.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --tj-bg: #0a0c0e;
+  --tj-bg-elevated: #111417;
+  --tj-surface: rgb(255 255 255 / 0.045);
+  --tj-surface-strong: rgb(255 255 255 / 0.075);
+  --tj-surface-solid: #14181b;
+  --tj-border: rgb(255 255 255 / 0.085);
+  --tj-border-strong: rgb(255 255 255 / 0.14);
+  --tj-text: #e7ebee;
+  --tj-muted: #8d969e;
+  --tj-subtle: #5f676e;
+  --tj-positive: #5cc995;
+  --tj-negative: #e0737a;
+  --tj-warning: #d9b46a;
+  --tj-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -18px rgb(0 0 0 / 0.65);
+  --tj-glow: rgb(63 182 139 / 0.08);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --tj-bg: #eef1f3;
+  --tj-bg-elevated: #f7f9fa;
+  --tj-surface: rgb(255 255 255 / 0.62);
+  --tj-surface-strong: rgb(255 255 255 / 0.85);
+  --tj-surface-solid: #ffffff;
+  --tj-border: rgb(15 23 42 / 0.08);
+  --tj-border-strong: rgb(15 23 42 / 0.14);
+  --tj-text: #12181d;
+  --tj-muted: #56616b;
+  --tj-subtle: #8a949c;
+  --tj-positive: #1f8a5b;
+  --tj-negative: #c0444d;
+  --tj-warning: #a5761d;
+  --tj-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 16px 36px -20px rgb(15 23 42 / 0.25);
+  --tj-glow: rgb(63 182 139 / 0.1);
+}
+
+:root {
+  /* Overridden at runtime by the accent picker. */
+  --tj-accent: #3fb68b;
+  --tj-nav-height: 4.5rem;
+}
+
+@theme inline {
+  --color-bg: var(--tj-bg);
+  --color-bg-elevated: var(--tj-bg-elevated);
+  --color-surface: var(--tj-surface);
+  --color-surface-strong: var(--tj-surface-strong);
+  --color-surface-solid: var(--tj-surface-solid);
+  --color-line: var(--tj-border);
+  --color-line-strong: var(--tj-border-strong);
+  --color-fg: var(--tj-text);
+  --color-muted: var(--tj-muted);
+  --color-subtle: var(--tj-subtle);
+  --color-accent: var(--tj-accent);
+  --color-positive: var(--tj-positive);
+  --color-negative: var(--tj-negative);
+  --color-warning: var(--tj-warning);
+  --font-sans: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, Consolas, monospace;
+}
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+@layer base {
+  html {
+    background: var(--tj-bg);
+  }
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    color: var(--tj-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, var(--tj-glow), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgb(127 127 127 / 0.05), transparent 60%),
+      var(--tj-bg);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--tj-accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--tj-accent);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* Frosted-glass surfaces */
+@utility glass {
+  background: var(--tj-surface);
+  border: 1px solid var(--tj-border);
+  box-shadow: var(--tj-shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+@utility glass-strong {
+  background: color-mix(in srgb, var(--tj-surface-solid) 78%, transparent);
+  border: 1px solid var(--tj-border-strong);
+  box-shadow: var(--tj-shadow);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Printing: white page, dark text, no app chrome. Report layouts in Phase 6 build on this. */
+@page {
+  size: A4;
+  margin: 16mm 14mm;
+}
+@media print {
+  :root,
+  [data-theme] {
+    --tj-bg: #ffffff;
+    --tj-surface: #ffffff;
+    --tj-surface-strong: #ffffff;
+    --tj-surface-solid: #ffffff;
+    --tj-border: #d4d8dc;
+    --tj-border-strong: #b9bfc5;
+    --tj-text: #111111;
+    --tj-muted: #444b52;
+    --tj-shadow: none;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .no-print,
+  nav,
+  button {
+    display: none !important;
+  }
+  .glass,
+  .glass-strong {
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .print-avoid-break,
+  table,
+  img,
+  figure {
+    break-inside: avoid;
+  }
+  .print-break-before {
+    break-before: page;
+  }
+}
+
+/* Reports: let long tables flow across pages, but keep rows, figures and charts whole. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm;
+  }
+  .report-doc table {
+    break-inside: auto;
+  }
+  .report-doc tr,
+  .report-doc figure {
+    break-inside: avoid;
+  }
+  .report-doc thead {
+    display: table-header-group;
+  }
+  .report-doc tfoot {
+    display: table-row-group;
+  }
+  .report-doc h2 {
+    break-after: avoid;
+  }
+  /* Report pages: controls carry .no-print; the layout grid collapses so the document is full width. */
+  .report-grid {
+    display: block !important;
+  }
+  .report-print-root > :not(.report-doc):not(:has(.report-doc)) {
+    display: none !important;
+  }
+}

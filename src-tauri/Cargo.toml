@@ -1,0 +1,33 @@
+[package]
+name = "tradejournal"
+version = "0.1.0"
+description = "TradeJournal - personal Forex trading journal"
+authors = ["TradeJournal"]
+license = ""
+repository = ""
+edition = "2024"
+rust-version = "1.90"
+
+[lib]
+# `_lib` suffix avoids a name clash with the binary on Windows (cargo issue #8519).
+name = "tradejournal_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.6" }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.12.7" }
+tauri-plugin-log = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
